@@ -1,6 +1,0 @@
-/.env
-/app
-/chirper-beego
-/bin/
-/database/migrations/m
-/database/migrations/m.go
