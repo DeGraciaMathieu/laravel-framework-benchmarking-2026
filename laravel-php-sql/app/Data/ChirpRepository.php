@@ -7,10 +7,12 @@ use Illuminate\Support\Facades\DB;
 final class ChirpRepository
 {
     private const SELECT = <<<'SQL'
-        SELECT chirps.id, chirps.text, chirps.author_id, chirps.created_at, chirps.updated_at,
+        SELECT chirps.id, chirps.text, chirps.author_id,
+               DATE_FORMAT(chirps.created_at, '%Y-%m-%dT%H:%i:%s.%fZ') AS created_at,
+               DATE_FORMAT(chirps.updated_at, '%Y-%m-%dT%H:%i:%s.%fZ') AS updated_at,
                authors.username AS author_username,
-               authors.created_at AS author_created_at,
-               authors.updated_at AS author_updated_at
+               DATE_FORMAT(authors.created_at, '%Y-%m-%dT%H:%i:%s.%fZ') AS author_created_at,
+               DATE_FORMAT(authors.updated_at, '%Y-%m-%dT%H:%i:%s.%fZ') AS author_updated_at
         FROM chirps
         INNER JOIN authors ON authors.id = chirps.author_id
         SQL;

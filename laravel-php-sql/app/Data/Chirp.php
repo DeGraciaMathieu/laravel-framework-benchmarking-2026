@@ -2,7 +2,6 @@
 
 namespace App\Data;
 
-use DateTimeImmutable;
 use JsonSerializable;
 
 final readonly class Chirp implements JsonSerializable
@@ -10,8 +9,8 @@ final readonly class Chirp implements JsonSerializable
     public function __construct(
         public int $id,
         public string $text,
-        public DateTimeImmutable $createdAt,
-        public DateTimeImmutable $updatedAt,
+        public string $createdAt,
+        public string $updatedAt,
         public Author $author,
     ) {}
 
@@ -21,8 +20,8 @@ final readonly class Chirp implements JsonSerializable
             'id' => $this->id,
             'text' => $this->text,
             'author_id' => $this->author->id,
-            'created_at' => $this->createdAt->format(Timestamp::JSON_FORMAT),
-            'updated_at' => $this->updatedAt->format(Timestamp::JSON_FORMAT),
+            'created_at' => $this->createdAt,
+            'updated_at' => $this->updatedAt,
             'author' => $this->author,
         ];
     }
