@@ -56,6 +56,12 @@ return [
     'https' => env('OCTANE_HTTPS', false),
 
     /*
+     * Read by octane:start when no --max-requests option is given. Each
+     * recycled worker boots Laravel again, so recycle as rarely as possible.
+     */
+    'max_requests' => (int) env('OCTANE_MAX_REQUESTS', 500),
+
+    /*
      * Octane worker tuning
      *
      * App: 1 vCPU / 4 GiB. Aggregate VUs: 200 preallocated / 500 maximum.
