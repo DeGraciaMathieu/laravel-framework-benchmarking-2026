@@ -82,10 +82,21 @@ return [
      * HTTP failures or dropped arrivals, with p95 values of 134 and 192 ms.
      */
     'caddy' => [
-        'env' => env('OCTANE_WORKERS') ? [
-            'CADDY_SERVER_WORKER_COUNT' => (string) env('OCTANE_WORKERS'),
-            'CADDY_SERVER_WORKER_DIRECTIVE' => 'num ' . env('OCTANE_WORKERS'),
-        ] : [],
+        'env' => [
+            ...(env('OCTANE_WORKERS') ? [
+                'CADDY_SERVER_WORKER_COUNT' => (string) env('OCTANE_WORKERS'),
+                'CADDY_SERVER_WORKER_DIRECTIVE' => 'num ' . env('OCTANE_WORKERS'),
+            ] : []),
+
+            // Cloud's php.ini reads its OPcache settings from these variables,
+            // but forces their values on the pod. FrankenPHP's own environment
+            // is the only place left to override them, under other names.
+            ...array_filter([
+                'PHP_OPCACHE_JIT' => env('OCTANE_OPCACHE_JIT'),
+                'PHP_OPCACHE_JIT_BUFFER_SIZE' => env('OCTANE_OPCACHE_JIT_BUFFER_SIZE'),
+                'PHP_OPCACHE_VALIDATE_TIMESTAMPS' => env('OCTANE_OPCACHE_VALIDATE_TIMESTAMPS'),
+            ], fn ($value) => $value !== null),
+        ],
     ],
 
     /*
